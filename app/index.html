@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob:; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:">
+<title>SVG2Canvas</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="icon.svg">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><img src="icon.svg" alt=""><b>SVG2Canvas</b><span class="tag" data-i="tagline"></span></div>
+  <div class="grow"></div>
+  <button class="ghost" id="lang">中文</button>
+  <button class="ghost" id="theme" title="Theme">🌓</button>
+</header>
+<main>
+  <aside class="files">
+    <div class="actions">
+      <button class="primary" id="open" data-i="open"></button>
+      <button id="paste" data-i="paste"></button>
+    </div>
+    <input type="file" id="pick" accept=".svg,image/svg+xml" multiple hidden>
+    <div class="list" id="list"></div>
+    <div class="drop-hint" id="dropHint" data-i="dropHint"></div>
+  </aside>
+  <section class="stage">
+    <div class="tabs" id="modes">
+      <button data-m="canvas" class="on" data-i="mCanvas"></button>
+      <button data-m="svg" data-i="mSvg"></button>
+      <button data-m="split" data-i="mSplit"></button>
+      <button data-m="diff" data-i="mDiff"></button>
+      <span class="grow"></span>
+      <span class="match" id="match"></span>
+      <button class="ghost small" id="bgToggle" data-i="bgToggle"></button>
+    </div>
+    <div class="view checker" id="view">
+      <div class="empty" id="empty">
+        <img src="icon.svg" alt="">
+        <h2 data-i="emptyTitle"></h2>
+        <p data-i="emptyText"></p>
+        <button class="primary" id="open2" data-i="open"></button>
+        <button id="sample" data-i="sample"></button>
+      </div>
+      <div class="panes" id="panes" hidden>
+        <figure><canvas id="cv"></canvas><figcaption data-i="cCanvas"></figcaption></figure>
+        <figure><img id="native" alt=""><figcaption data-i="cSvg"></figcaption></figure>
+        <figure><canvas id="diff"></canvas><figcaption data-i="cDiff"></figcaption></figure>
+      </div>
+    </div>
+    <div class="timeline" id="timeline" hidden>
+      <button id="play">▶</button>
+      <input type="range" id="time" min="0" max="1000" value="0">
+      <span id="tlabel">0.00s</span>
+    </div>
+    <div class="status" id="status"></div>
+  </section>
+  <aside class="panel">
+    <h3 data-i="export"></h3>
+    <label data-i="format"></label>
+    <div class="seg" id="format"><button data-v="png" class="on">PNG</button><button data-v="jpeg">JPG</button><button data-v="webp">WebP</button></div>
+    <label data-i="size"></label>
+    <div class="seg" id="scale"><button data-v="1">1×</button><button data-v="2" class="on">2×</button><button data-v="3">3×</button><button data-v="4">4×</button></div>
+    <div class="row2"><input type="number" id="w" min="1" max="16384"><span>×</span><input type="number" id="h" min="1" max="16384"></div>
+    <label class="check"><input type="checkbox" id="lock" checked> <span data-i="keepRatio"></span></label>
+    <label data-i="background"></label>
+    <div class="row2"><label class="check"><input type="checkbox" id="transparent" checked> <span data-i="transparent"></span></label><input type="color" id="bg" value="#ffffff"></div>
+    <button class="primary wide" id="export" data-i="exportOne"></button>
+    <button class="wide" id="exportAll" data-i="exportAll"></button>
+    <div class="anim-only" id="animBox" hidden>
+      <h3 data-i="animation"></h3>
+      <div class="row2"><label data-i="fps"></label><input type="number" id="fps" value="12" min="1" max="60"></div>
+      <button class="wide" id="frames" data-i="exportFrames"></button>
+      <button class="wide" id="sheet" data-i="exportSheet"></button>
+    </div>
+    <h3 data-i="code"></h3>
+    <div class="row2"><label data-i="fnName"></label><input type="text" id="fn" value="drawIcon"></div>
+    <button class="wide" id="code" data-i="genCode"></button>
+    <p class="note" data-i="codeNote"></p>
+  </aside>
+</main>
+<div class="modal" id="modal" hidden>
+  <div class="sheet">
+    <div class="mh"><b id="mtitle"></b><span class="grow"></span><button class="ghost" id="mclose">✕</button></div>
+    <textarea id="mtext" spellcheck="false"></textarea>
+    <div class="mf" id="mfoot"></div>
+  </div>
+</div>
+<script type="module" src="app.js"></script>
+</body>
+</html>

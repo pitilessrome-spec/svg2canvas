@@ -1,0 +1,14 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>svgcanvas.js — browser example</title>
+<canvas id="c" width="600" height="400" style="width:300px;height:200px;border:1px solid #ddd"></canvas>
+<script type="module">
+  import { drawSVG } from 'https://cdn.jsdelivr.net/gh/pitilessrome-spec/svg2canvas@v1.0.0/lib/svgcanvas.js';
+  const svg = `<svg viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg">
+    <defs><linearGradient id="g" x2="1"><stop offset="0" stop-color="#6366f1"/><stop offset="1" stop-color="#ec4899"/></linearGradient></defs>
+    <rect x="10" y="10" width="280" height="180" rx="24" fill="url(#g)"/>
+    <text x="150" y="112" text-anchor="middle" font-size="32" font-family="sans-serif" fill="#fff">Hello Canvas</text></svg>`;
+  const ctx = document.getElementById('c').getContext('2d');
+  ctx.scale(2, 2);                       // crisp on retina screens
+  drawSVG(ctx, svg, 0, 0, 300, 200);     // draw into the box (x, y, w, h)
+</script>

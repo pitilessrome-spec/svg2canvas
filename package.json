@@ -1,0 +1,128 @@
+{
+  "name": "svg2canvas",
+  "version": "1.0.0",
+  "description": "Render SVG on any Canvas 2D context without the DOM. Desktop app + zero-dependency library: pixel-faithful preview, PNG/JPG/WebP export at any size, animation frames, and SVG → Canvas code.",
+  "keywords": [
+    "svg",
+    "canvas",
+    "svg-to-canvas",
+    "svg-to-png",
+    "canvas-2d",
+    "mini-game",
+    "wechat-minigame",
+    "offscreencanvas",
+    "web-worker",
+    "node-canvas",
+    "smil",
+    "sprite-sheet",
+    "electron"
+  ],
+  "license": "MIT",
+  "author": "Qomo Games",
+  "homepage": "https://github.com/pitilessrome-spec/svg2canvas",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/pitilessrome-spec/svg2canvas.git"
+  },
+  "type": "module",
+  "main": "electron/main.cjs",
+  "module": "lib/svgcanvas.js",
+  "exports": {
+    ".": "./lib/svgcanvas.js",
+    "./codegen": "./lib/codegen.js"
+  },
+  "files": [
+    "lib/",
+    "README.md",
+    "README.zh-CN.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test test/*.test.js",
+    "dist": "electron-builder --publish never",
+    "dist:mac": "electron-builder --mac --publish never",
+    "dist:win": "electron-builder --win --publish never",
+    "dist:linux": "electron-builder --linux --publish never"
+  },
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.qomogames.svg2canvas",
+    "productName": "SVG2Canvas",
+    "copyright": "MIT License",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "app/**/*",
+      "lib/**/*",
+      "electron/**/*",
+      "build/icon.png",
+      "package.json"
+    ],
+    "fileAssociations": [
+      {
+        "ext": "svg",
+        "name": "SVG image",
+        "role": "Viewer",
+        "mimeType": "image/svg+xml"
+      }
+    ],
+    "mac": {
+      "category": "public.app-category.graphics-design",
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "universal"
+          ]
+        }
+      ],
+      "icon": "build/icon.png",
+      "identity": "-",
+      "hardenedRuntime": false,
+      "artifactName": "SVG2Canvas-${version}-mac-universal.${ext}"
+    },
+    "dmg": {
+      "title": "SVG2Canvas"
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64",
+            "arm64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "artifactName": "SVG2Canvas-Setup-${version}-${arch}.${ext}"
+    },
+    "portable": {
+      "artifactName": "SVG2Canvas-Portable-${version}.${ext}"
+    },
+    "linux": {
+      "target": [
+        "AppImage"
+      ],
+      "category": "Graphics",
+      "icon": "build/icon.png",
+      "artifactName": "SVG2Canvas-${version}-linux-${arch}.${ext}"
+    }
+  }
+}
